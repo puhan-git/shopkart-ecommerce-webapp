@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base::Layout(~{::section})}">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>My Page</title>
+
+	<!-- CSS -->
+	<link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+	<section>
+		<div class="container shadow-lg   mt-5 mb-5 bg-body-white rounded ">
+
+			<div class="col-md-12 p-4">
+				<div class="row">
+					<div class="col-md-6 text-end">
+						<img alt="" th:src="@{'/img/Product/'+${product.image}}" width="330px" height="400px">
+					</div>
+
+					<div class="col-md-6">
+
+						<p class="fs-3">[[${product.title}]]</p>
+
+						<p>
+							<span class="fw-bold">[[${product.description}]]</span><br>
+						</p>
+
+						<p>
+							<span class="fw-bold">Product Details</span><br>Status :
+							<th:block th:if="${product.stock>0}">
+								<span class="bodge bg-success">Avaliable</span>
+							</th:block>
+							<th:block th:unless="${product.stock>0}">
+								<span class="bodge bg-warning">Out of Stock</span>
+							</th:block>
+
+
+							<br> Category:[[${product.category}]]<br>
+							Policy : 7 Days Replacement & Return
+						</p>
+						<p class="fs-5 fw-bold">
+							Price :&nbsp; &nbsp;&nbsp;<i class="fas fa-rupee-sign"></i>
+							[[${product.discountprice}]]<span
+								class="fs-6 text-decoration-line-through text-secondary">[[${product.price}]]</span>
+							<span class="fs-6 text-seccess">[[${product.discount}]] off</span>
+						</p>
+						<div class="row">
+							<div class="col-md-4 text-success text-center p-2">
+								<i class="fa-solid fa-money-bill-wave fa-2x"></i>
+								<p>Cash On Delivery</p>
+							</div>
+							<div class="col-md-4 text-danger text-center p-2">
+								<i class="fa-solid fa-rotate-left fa-2x"></i>
+								<p>Return available</p>
+							</div>
+							<div class="col-md-4 text-primary text-center p-2">
+								<i class="fa-solid fa-truck-moving fa-2x"></i>
+								<p>Free Shipping</p>
+							</div>
+
+						</div>
+						<th:block th:if="${product.stock>0}">
+							<a href="login.jsp" class="btn btn-danger col-md-12">Add To Cart</a>
+						</th:block>
+						<th:block th:unless="${product.stock>0}">
+							<a href="#" class="btn btn-warning col-md-12">Out Of Stock</a>
+						</th:block>
+
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+
+
+</body>
+
+</html>

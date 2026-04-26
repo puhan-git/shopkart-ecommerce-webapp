@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base::Layout(~{::section})}">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>My Page</title>
+
+	<!-- CSS -->
+	<link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+	<section>
+		<div class="container p-5">
+			<p class="text-center fs-3">Admin Dashboard</p>
+			<div class="row">
+				<div class="col-md-4">
+					<a href="/admin/addproduct" class="text-decoration-none text-center">
+						<div class="card card shadow p-3 mb-5 bg-body-tertiary rounded">
+							<div class="card-body">
+								<i class="fa-solid fa-circle-plus fa-2x text-primary"></i>
+								<h4>Add Product</h4>
+							</div>
+						</div>
+					</a>
+				</div>
+
+				<div class="col-md-4">
+					<a href="/admin/category" class="text-decoration-none text-center">
+						<div class="card card shadow p-3 mb-5 bg-body-tertiary rounded">
+							<div class="card-body">
+								<i class="fa-solid fa-list fa-2x text-primary"></i>
+								<h4>Add Category</h4>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div class="col-md-4">
+					<a href="/admin/viewproducts" class="text-decoration-none text-center">
+						<div class="card card shadow p-3 mb-5 bg-body-tertiary rounded">
+							<div class="card-body">
+								<i class="fa-solid fa-table-list fa-2x text-success"></i>
+								<h4>View Product</h4>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div class="col-md-4">
+					<a href="#" class="text-decoration-none text-center">
+						<div class="card card shadow p-3 mb-5 bg-body-tertiary rounded">
+							<div class="card-body">
+								<i class="fa-solid fa-box-open fa-2x text-warning"></i>
+								<h4>Orders</h4>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div class="col-md-4">
+					<a href="/admin/users" class="text-decoration-none text-center">
+						<div class="card card shadow p-3 mb-5 bg-body-tertiary rounded">
+							<div class="card-body">
+								<i class="fa-solid fa-circle-user fa-2x text-primary"></i>
+								<h4>Users</h4>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div class="col-md-4">
+					<a href="#" class="text-decoration-none text-center">
+						<div class="card card shadow p-3 mb-5 bg-body-tertiary rounded">
+							<div class="card-body">
+							<i class="fa-solid fa-user-plus fa-2x text-primary"></i>
+								<h4>Add Admin</h4>
+							</div>
+						</div>
+					</a>
+				</div>
+			
+
+			</div>
+		</div>
+	</section>
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base::Layout(~{::section})}">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>My Page</title>
+
+	<!-- CSS -->
+	<link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+	<section>
+		<div class="container-fluid mt-5 p-3">
+			<div class="card shadow p-3 mb-5 bg-body-tertiary rounded">
+				<div class="card-header text-center">
+					<p class="fs-4">Users</p>
+
+					<th:block th:if="${session.successmsg}">
+						<!--show msg-->
+						<p class="text-success fw-bold">[[${session.successmsg}]]</p>
+						<!-- remove Message-->
+						<th:block th:text="${@categoryServiceImpl.removeSessionMessage()}"></th:block>
+					</th:block>
+
+					<th:block th:if="${session.errormsg}">
+						<!--show msg-->
+						<p class="text-danger fw-bold">[[${session.errormsg}]]</p>
+						<!-- remove Message-->
+						<th:block th:text="${@categoryServiceImpl.removeSessionMessage()}"></th:block>
+					</th:block>
+				</div>
+				<div class="card-body">
+					<table class="table">
+						<thead>
+							<tr>
+								<th scope="col">Sl No</th>
+								<th scope="col">Profile</th>
+								<th scope="col">Name</th>
+								<th scope="col">Address</th>
+								<th scope="col">Email</th>
+								<th scope="col">Mobile No.</th>
+								<th scope="col">Status</th>
+								<th scope="col">Action</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr th:each="u,c:${users}">
+								<th scope="row">[[${c.count}]]</th>
+								<td><img th:src="@{'/img/Profile/'+${u.profileImage}}" width="70px" height="60px"></td>
+								<td>[[${u.name}]]</td>
+								<td>[[${u.address+','+u.city+','+u.state+','+u.pincode}]]</td>
+								<td>[[${u.email}]]</td>
+								<td>[[${u.mobileNumber}]]</td>
+								<td>[[${u.isEnable}]]</td>
+
+
+								<td><a th:href="@{'/admin/updatests?status=true&id='+${u.id}}"><button type="button"
+											class="btn btn-primary"></i>Active</button></a>
+								
+								
+									<a th:href="@{'/admin/updatests?status=false&id='+${u.id}}"><button type="button"
+									class="btn btn-danger">InActive</button></a>
+
+								</td>
+							</tr>
+
+						</tbody>
+					</table>
+				</div>
+			</div>
+
+		</div>
+	</section>
+
+
+
+</body>
+
+</html>

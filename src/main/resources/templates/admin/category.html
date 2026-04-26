@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base::Layout(~{::section})}">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>My Page</title>
+
+	<!-- CSS -->
+	<link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+	<section>
+		<div class="container-fluid p-5 mt-3">
+			<div class="row">
+				<div class="col-md-3 ">
+					<div class="card shadow p-3 mb-5 bg-body-tertiary rounded">
+						<div class="card-header text-center ">
+							<p class="fs-4">Add Category</p>
+
+								<!--Message show in form-->
+							<th:block th:if="${session.successmsg}">
+								<p class="text-success fw-bold">[[${session.successmsg}]]</p>
+								<th:block th:text="${@categoryServiceImpl.removeSessionMessage()}"></th:block>  <!--message  remove-->
+							</th:block>
+							
+							
+							<th:block th:if="${session.errormsg}">
+								<p class="text-danger fw-bold">[[${session.errormsg}]]</p>
+								<th:block th:text="${@categoryServiceImpl.removeSessionMessage()}"></th:block>
+							</th:block>
+							
+						</div>
+
+
+
+						<div class="card-body">
+							<form action="/admin/saveCategory" method="post" enctype="multipart/form-data">
+								<div class="mb-3">
+									<label>Enter Category</label>
+									<input type="text" name="name" class="form-control">
+								</div>
+								<div class="mb-3">
+									<label>Status</label>
+									<div class="form-check">
+										<input class="form-check-input" type="radio" name="isActive" value="true"
+											id="radioDefault1" checked>
+										<label class="form-check-label" for="radioDefault1">
+											Active
+										</label>
+									</div>
+									<div class="form-check">
+										<input class="form-check-input" type="radio" name="isActive" value="false"
+											id="radioDefault2">
+										<label class="form-check-label" for="radioDefault2">
+											Inactive
+										</label>
+									</div>
+								</div>
+								<div class="mb-3">
+									<label>Upload Image</label>
+									<input type="file" name="file" class="form-control">
+								</div>
+								<button class="btn btn-primary col-md-12 mt-2">Save</button>
+							</form>
+						</div>
+					</div>
+				</div>
+				<!--Table-->
+				<div class="col-md-8">
+					<div class="card shadow p-3 mb-5 bg-body-tertiary rounded">
+						<div class="card-header text-center fs-4"> Category Details</div>
+						<div class="card-body">
+							<table class="table">
+								<thead>
+									<tr>
+										<th scope="col">Sl No</th>
+										<th scope="col">Category</th>
+										<th scope="col">Status</th>
+										<th scope="col">Image</th>
+										<th scope="col">Action</th>
+
+									</tr>
+								</thead>
+								<tbody>
+									<tr th:each="cate,c:${category}">
+										<th scope="row">[[${c.count}]]</th>
+										<td>[[${cate.name}]]</td>
+										<td>[[${cate.isActive}]]</td>
+										<td><img th:src="@{'/img/Category/'+${cate.imageName}}" width="100px" height="60px"></td>
+										<td>
+											<a th:href="@{'/admin/loadEditCategory/'+${cate.id}}"><button type="button" class="btn btn-success"><i class="fa-solid fa-pen-to-square"></i>Edit</button></a>
+											<a th:href="@{'/admin/deleteCategory/'+${cate.id}}"><button type="button" class="btn btn-danger"><i class="fa-solid fa-trash"></i>Delete</button></a>
+										</td>
+									</tr>
+
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+
+
+</body>
+
+</html>

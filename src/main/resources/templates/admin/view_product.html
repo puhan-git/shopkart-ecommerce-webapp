@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base::Layout(~{::section})}">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>My Page</title>
+
+	<!-- CSS -->
+	<link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+	<section>
+		<div class="container-fluid mt-5 p-3">
+			<div class="card shadow p-3 mb-5 bg-body-tertiary rounded">
+				<div class="card-header text-center">
+					<p class="fs-4">View Products</p>
+					
+					<th:block th:if="${session.successmsg}">
+						<!--show msg-->
+						<p class="text-success fw-bold">[[${session.successmsg}]]</p>
+						<!-- remove Message-->
+						<th:block th:text="${@categoryServiceImpl.removeSessionMessage()}"></th:block>
+					</th:block>
+
+					<th:block th:if="${session.errormsg}">
+						<!--show msg-->
+						<p class="text-danger fw-bold">[[${session.errormsg}]]</p>
+						<!-- remove Message-->
+						<th:block th:text="${@categoryServiceImpl.removeSessionMessage()}"></th:block>
+					</th:block>
+				</div>
+				<div class="card-body">
+					<table class="table">
+						<thead>
+							<tr>
+								<th scope="col">Sl No</th>
+								<th scope="col">Image</th>
+								<th scope="col">Title</th>
+								<th scope="col">Category</th>
+								<th scope="col">Price</th>
+								<th scope="col">Discount</th>
+								<th scope="col">Discount Price</th>
+								<th scope="col">Status</th>
+								<th scope="col">Stock</th>
+								<th scope="col">Action</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr th:each="p,c:${products}">
+								<th scope="row">[[${c.count}]]</th>
+								<td><img th:src="@{'/img/Product/'+${p.image}}" width="70px" height="60px"></td>
+								<td>[[${p.title}]]</td>
+								<td>[[${p.category}]]</td>
+								<td>[[${p.price}]]</td>
+								<td>[[${p.discount}]]</td>
+								<td>[[${p.discountprice}]]</td>
+								<td>[[${p.isActive}]]</td>
+								<td>[[${p.stock}]]</td>
+
+								<td>
+									<a th:href="@{'/admin/loadEditproduct/'+${p.id}}"><button type="button" class="btn btn-success"><i
+												class="fa-solid fa-pen-to-square"></i>Edit</button></a>
+									<a th:href="@{'/admin/deleteProduct/'+${p.id}} "><button type="button"
+											class="btn btn-danger"><i class="fa-solid fa-trash"></i>Delete</button></a>
+								</td>
+							</tr>
+
+						</tbody>
+					</table>
+				</div>
+			</div>
+
+		</div>
+	</section>
+
+
+
+</body>
+
+</html>

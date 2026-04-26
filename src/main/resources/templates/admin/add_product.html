@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base::Layout(~{::section})}">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>My Page</title>
+
+	<!-- CSS -->
+	<link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+	<section>
+		<div class="container p-5 mt-3">
+			<div class="row">
+				<div class="col-md-6 offset-md-3">
+					<div class="card">
+						<div class="card-header text-center fs-4">
+							<p>Add Product</p>
+
+							<th:block th:if="${session.successmsg}">
+								<!--show msg-->
+								<p class="text-success fw-bold">[[${session.successmsg}]]</p>
+								<!-- remove Message-->
+								<th:block th:text="${@categoryServiceImpl.removeSessionMessage()}"></th:block>
+
+							</th:block>
+
+
+							<th:block th:if="${session.errormsg}">
+								<!--show msg-->
+								<p class="text-danger fw-bold">[[${session.errormsg}]]</p>
+								<!-- remove Message-->
+								<th:block th:text="${@categoryServiceImpl.removeSessionMessage()}"></th:block>
+							</th:block>
+
+						</div>
+						<div class="card-body">
+							<form action="/admin/saveproduct" method="post" enctype="multipart/form-data">
+								<div class="mb-3">
+									<label>Enter Title</label>
+									<input type="text" name="title" class="form-control">
+								</div>
+
+								<div class="mb-3">
+									<label>Enter Description</label>
+									<textarea rows="3" name="description" cols="" class="form-control"></textarea>
+								</div>
+
+								<div class="mb-3">
+									<label>Category</label>
+									<select class="form-control" name="category">
+										<option>---Select---</option>
+										<option th:each="c:${Categories}">[[${c.name}]]</option>
+									</select>
+								</div>
+								<div class="mb-3">
+									<label>Enter Price</label>
+									<input type="text" name="price" class="form-control">
+								</div>
+								<div class="mb-3">
+									<label>Status</label>
+									<div class="form-check">
+										<input class="form-check-input" type="radio" name="isActive" value="true"
+											id="radioDefault1" checked>
+										<label class="form-check-label" for="radioDefault1">
+											Active
+										</label>
+									</div>
+									<div class="form-check">
+										<input class="form-check-input" type="radio" name="isActive" value="false"
+											id="radioDefault2">
+										<label class="form-check-label" for="radioDefault2">
+											Inactive
+										</label>
+									</div>
+								</div>
+								<div class="row">
+									<div class="mb-3 col">
+										<label>Enter Stock</label>
+										<input type="text" name="stock" class="form-control">
+
+									</div>
+									<div class="mb-3 col">
+										<label>Upload Image</label>
+										<input type="file" name="file" class="form-control">
+
+									</div>
+								</div>
+								<button class="btn btn-primary  text-center col-md-12">Submit</button>
+
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+
+
+</body>
+
+</html>
